@@ -16,6 +16,24 @@ pipeline {
                 sh 'mvn clean package'
             }
         }
+        stage('SonarQube Analysis') {
+        steps {
+            withSonarQubeEnv('SonarQube') {
+                sh '''
+                    mvn sonar:sonar \
+                      -Dsonar.projectKey=maven-web-app \
+                      -Dsonar.projectName='maven-web-app'
+                '''
+            }
+        }
+    }
+    stage('Quality Gate') {
+        steps {
+            timeout(time: 3, unit: 'MINUTES') {
+                waitForQualityGate abortPipeline: true
+            }
+        }
+    }
         stage('Docker Build') {
             steps {
                 sh 'docker build -t maven-web-app .'
