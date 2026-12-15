@@ -62,19 +62,16 @@ pipeline {
         }
 
         stage('Deploy WAR to Tomcat') {
-            steps {
-                deploy adapters: [
-                    tomcat9(
-                        credentialsId: 'tomcat-manager',
-                        path: '/manager/text',
-                        url: env.TOMCAT_URL
-                    )
-                ],
-                contextPath: '/maven-web-app',
-                war: 'target/maven-web-app.war'
-            }
-        }
-
+    steps {
+        deploy adapters: [
+            tomcat10(
+                credentialsId: 'tomcat-creds',
+                path: '',
+                url: 'http://127.0.0.1:8090'
+            )
+        ], contextPath: 'maven-web-app', war: 'target/maven-web-app.war'
+    }
+}
         stage('Docker Build') {
             steps {
                 sh 'docker build -t "$DOCKER_IMAGE" .'
