@@ -64,7 +64,7 @@ pipeline {
         stage('Deploy WAR to Tomcat') {
     steps {
         deploy adapters: [
-            tomcat10(
+            tomcat9(
                 credentialsId: 'tomcat-creds',
                 path: '',
                 url: 'http://127.0.0.1:8090'
