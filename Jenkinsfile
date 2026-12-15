@@ -6,9 +6,9 @@ pipeline {
     }
 
     environment {
-        DOCKER_IMAGE = 'benjamin5581/maven-web-app'
+        DOCKER_IMAGE = 'benjaminpeter55/app'
         NEXUS_URL = 'http://127.0.0.1:8081/repository/maven-releases/'
-        TOMCAT_URL = 'http://localhost:8082'
+        TOMCAT_URL = 'http://127.0.0.1:8090'
     }
 
     stages {
@@ -62,16 +62,17 @@ pipeline {
         }
 
         stage('Deploy WAR to Tomcat') {
-    steps {
-        deploy adapters: [
-            tomcat9(
-                credentialsId: 'tomcat-creds',
-                path: '',
-                url: 'http://127.0.0.1:8090'
-            )
-        ], contextPath: 'maven-web-app', war: 'target/maven-web-app.war'
-    }
-}
+            steps {
+                deploy adapters: [
+                    tomcat9(
+                        credentialsId: 'tomcat-creds',
+                        path: '',
+                        url: 'http://127.0.0.1:8090'
+                    )
+                ], contextPath: 'maven-web-app', war: 'target/maven-web-app.war'
+            }
+        }
+
         stage('Docker Build') {
             steps {
                 sh 'docker build -t "$DOCKER_IMAGE" .'
